@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 }, 400);
                 
             } else {
-                if(loginError) loginError.xl || loginError.classList.remove('d-none');
+                if(loginError) loginError.classList.remove('d-none');
             }
         });
     }
@@ -186,9 +186,20 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 
+    // YouTube Video Link එකෙන් Video ID එක ලබාගන්නා Function එක
+    function getYouTubeVideoId(url) {
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+        const match = url.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : null;
+    }
+
     // HTML එකට අලුත් Movie Card එකක් එකතු කරන Function එක
     function addTrailerToUI(trailer, docId) {
         if (!dynamicTrailers) return;
+
+        // YouTube ලින්ක් එකෙන් ID එක අරගෙන දෙවෙනි පිටුවට යවන ලින්ක් එක හදනවා
+        const videoId = getYouTubeVideoId(trailer.trailer);
+        const targetLink = videoId ? `video.html?id=${videoId}` : trailer.trailer;
 
         const colDiv = document.createElement('div');
         colDiv.className = 'col-6 col-md-4 col-lg-3 dynamic-movie-card';
@@ -200,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     <i class="fas fa-trash"></i> Delete
                 </button>
 
-                <a href="${trailer.trailer}" class="movie-card" target="_blank">
+                <a href="${targetLink}" class="movie-card">
                     <div class="year-badge">${trailer.year}</div>
                     <div class="sub-badge">SINHALA SUB</div>
                     <img src="${trailer.image}" alt="Movie Poster">
